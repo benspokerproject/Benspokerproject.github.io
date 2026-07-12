@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Grind Lab – Microstakes Poker Strategy</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: #fafafa;
+        }
+
+        header {
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            color: white;
+            padding: 80px 20px;
+            text-align: center;
+        }
+
+        header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+
+        header p {
+            font-size: 1.1em;
+            opacity: 0.9;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        section {
+            background: white;
+            margin: 30px 0;
+            padding: 40px;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        section h2 {
+            font-size: 1.8em;
+            margin-bottom: 20px;
+            color: #1a1a2e;
+            border-bottom: 3px solid #0f3460;
+            padding-bottom: 10px;
+        }
+
+        section p {
+            margin-bottom: 15px;
+            font-size: 1.05em;
+        }
+
+        .cta-button {
+            display: inline-block;
+            background: #0f3460;
+            color: white;
+            padding: 15px 30px;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: bold;
+            margin: 10px 10px 10px 0;
+            transition: background 0.3s;
+        }
+
+        .cta-button:hover {
+            background: #1a1a2e;
+        }
+
+        .cta-button.secondary {
+            background: #e94560;
+        }
+
+        .cta-button.secondary:hover {
+            background: #d63051;
+        }
+
+        .email-form {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin: 20px 0;
+        }
+
+        .email-form input {
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 1em;
+        }
+
+        .email-form button {
+            padding: 12px;
+            background: #0f3460;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            font-size: 1em;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        .email-form button:hover {
+            background: #1a1a2e;
+        }
+
+        .links-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin: 20px 0;
+        }
+
+        @media (max-width: 600px) {
+            .links-grid {
+                grid-template-columns: 1fr;
+            }
+            header h1 {
+                font-size: 1.8em;
+            }
+        }
+
+        .link-card {
+            background: #f5f5f5;
+            padding: 15px;
+            border-radius: 5px;
+            text-align: center;
+            border-left: 4px solid #0f3460;
+        }
+
+        .link-card a {
+            color: #0f3460;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .link-card a:hover {
+            text-decoration: underline;
+        }
+
+        footer {
+            text-align: center;
+            padding: 30px 20px;
+            color: #666;
+            font-size: 0.9em;
+        }
+
+        .about-box {
+            background: #f0f4ff;
+            padding: 20px;
+            border-radius: 5px;
+            margin: 20px 0;
+            border-left: 4px solid #0f3460;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Grind Lab</h1>
+        <p>Budget-Friendly Poker Strategy for Microstakes Players</p>
+    </header>
+
+    <div class="container">
+        <!-- About Section -->
+        <section>
+            <h2>Who Am I?</h2>
+            <div class="about-box">
+                <p><strong>20 years of online poker experience.</strong> I've played thousands of hours across low and microstakes no-limit hold'em, with a specialization in sit-and-goes and multi-table tournaments (both small and large field).</p>
+                <p>This site exists because when I started, I had to piece together strategy from scattered forums and expensive coaching. Now I build the tools and content I wish I'd had—affordable, practical, battle-tested.</p>
+            </div>
+        </section>
+
+        <!-- Problem & Solution -->
+        <section>
+            <h2>The Problem</h2>
+            <p>You're grinding £10-50 stakes. Professional poker software costs £10-50/month. Coaching runs £100+. Strategy books are outdated. YouTube has noise.</p>
+            <p><strong>You need budget tools that actually work.</strong></p>
+        </section>
+
+        <!-- What You Get -->
+        <section>
+            <h2>What You Get Here</h2>
+            <ul style="margin-left: 20px; margin-top: 15px;">
+                <li><strong>Poker Basics & Rules</strong> – Foundation if you're new</li>
+                <li><strong>Free Push/Fold Charts</strong> – Sit-and-go and MTT reference</li>
+                <li><strong>Strategy Articles</strong> – Hand breakdowns, bankroll management, position theory</li>
+                <li><strong>YouTube Hand Reviews</strong> – Real spots, real decisions</li>
+                <li><strong>Kindle eBook</strong> – Portable strategy guide</li>
+                <li><strong>Budget Tools</strong> – Coming soon (ICM Solver, drills, more)</li>
+            </ul>
+        </section>
+
+        <!-- Email Signup -->
+        <section>
+            <h2>Get New Strategies & Charts</h2>
+            <p>Join 500+ microstakes grinders. I send strategy tips, new articles, and chart updates—no spam.</p>
+            <form class="email-form" action="https://www.mailchimp.com/contact/visit-our-landing-page" method="POST">
+                <input type="email" name="email" placeholder="Your email" required>
+                <button type="submit">Sign Up (It's Free)</button>
+            </form>
+            <p style="font-size: 0.9em; color: #666; margin-top: 10px;">✓ No spam. Unsubscribe anytime.</p>
+        </section>
+
+        <!-- Resources Links -->
+        <section>
+            <h2>Explore</h2>
+            <div class="links-grid">
+                <div class="link-card">
+                    <p>📊 Push/Fold Charts</p>
+                    <a href="/resources">View Charts →</a>
+                </div>
+                <div class="link-card">
+                    <p>🎥 YouTube Channel</p>
+                    <a href="/resources">Watch Videos →</a>
+                </div>
+                <div class="link-card">
+                    <p>📖 Strategy Articles</p>
+                    <a href="/resources">Read Articles →</a>
+                </div>
+                <div class="link-card">
+                    <p>📚 Kindle eBook</p>
+                    <a href="/resources">Get eBook →</a>
+                </div>
+            </div>
+            <p style="text-align: center; margin-top: 20px;"><a href="/resources" class="cta-button">View All Resources →</a></p>
+        </section>
+
+        <!-- Basic Poker Rules Section -->
+        <section>
+            <h2>Poker Basics (If You're New)</h2>
+            <h3 style="font-size: 1.3em; margin-top: 20px; margin-bottom: 10px;">Hand Rankings (Highest to Lowest)</h3>
+            <ol style="margin-left: 20px; margin-bottom: 15px;">
+                <li><strong>Royal Flush</strong> – A-K-Q-J-10, same suit</li>
+                <li><strong>Straight Flush</strong> – Five consecutive cards, same suit</li>
+                <li><strong>Four of a Kind</strong> – Four cards of the same rank</li>
+                <li><strong>Full House</strong> – Three of a kind + pair</li>
+                <li><strong>Flush</strong> – Five cards of the same suit</li>
+                <li><strong>Straight</strong> – Five consecutive cards, mixed suits</li>
+                <li><strong>Three of a Kind</strong> – Three cards of the same rank</li>
+                <li><strong>Two Pair</strong> – Two different pairs</li>
+                <li><strong>One Pair</strong> – Two cards of the same rank</li>
+                <li><strong>High Card</strong> – No hand; highest card wins</li>
+            </ol>
+
+            <h3 style="font-size: 1.3em; margin-top: 20px; margin-bottom: 10px;">No-Limit Hold'em: The Rules</h3>
+            <p><strong>The Setup:</strong> Each player gets 2 private cards (hole cards). Five community cards are dealt face-up in three stages: the flop (3 cards), the turn (1 card), and the river (1 card). You make the best 5-card hand from your 2 cards + any 5 of the community cards.</p>
+
+            <p><strong>Positions (6-Max):</strong></p>
+            <ul style="margin-left: 20px; margin: 10px 0;">
+                <li><strong>Button (BTN)</strong> – Last to act post-flop (best position)</li>
+                <li><strong>Small Blind (SB)</strong> – Puts in small forced bet</li>
+                <li><strong>Big Blind (BB)</strong> – Puts in larger forced bet</li>
+                <li><strong>Early Position (UTG, UTG+1)</strong> – Early to act (tight play)</li>
+                <li><strong>Middle Position (MP)</strong> – Middle</li>
+                <li><strong>Cut-off (CO)</strong> – One seat before button</li>
+            </ul>
+
+            <p><strong>Action:</strong> Pre-flop, post-flop, turn, and river, players can fold, check (if no bet), call, raise, or all-in. Last aggressor (or best hand at showdown) wins the pot.</p>
+
+            <p><strong>Betting Rounds:</strong></p>
+            <ol style="margin-left: 20px;">
+                <li>Pre-flop (after hole cards)</li>
+                <li>Flop (after 3 community cards)</li>
+                <li>Turn (after 4th community card)</li>
+                <li>River (after 5th community card)</li>
+            </ol>
+
+            <p style="margin-top: 20px;"><strong>Microstakes Context:</strong> At £0.01/£0.02 and £0.05/£0.10, you're playing for cents. Position matters. Tight pre-flop ranges (play fewer hands), aggressive post-flop play (bet when you have equity or a story), and bankroll discipline win.</p>
+        </section>
+
+        <!-- CTA to Resources -->
+        <section style="text-align: center; background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%); color: white;">
+            <h2 style="color: white; border-bottom-color: #0f3460;">Ready to Improve?</h2>
+            <p>Head to the resources page to grab charts, watch hand reviews, and dive into strategy articles.</p>
+            <a href="/resources" class="cta-button" style="background: #e94560;">Explore Resources →</a>
+        </section>
+    </div>
+
+    <footer>
+        <p>&copy; 2026 Grind Lab. Budget poker tools for microstakes grinders.</p>
+    </footer>
+</body>
+</html>
